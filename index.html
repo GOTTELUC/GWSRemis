@@ -1,0 +1,91 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GWS Remis"><meta name="theme-color" content="#0b1f3a"><title>GWS Remis Manager</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles.css"></head><body><header><div class="logo">GWS</div><div><b>GWS Remis Manager</b><small>Una solución de GWS Solutions</small></div></header>
+<nav>
+ <button data-v="viaje" class="on">Viaje</button><button data-v="historial">Historial</button>
+ <button data-v="caja">Caja</button><button data-v="informes">Informes</button><button data-v="ajustes">Ajustes</button>
+</nav>
+<main>
+<section id="viaje">
+ <div id="aviso" class="warn">Las tarifas cargadas son de ejemplo. Poné las tuyas en <b>Ajustes</b>.</div>
+ <div class="card meter">
+  <small id="estado">Listo para iniciar</small>
+  <div id="total">$ 0</div>
+  <div class="trio"><div><b id="mKm">0,00</b><small>km</small></div><div><b id="mDur">00:00</b><small>duración</small></div><div><b id="mEsp">00:00</b><small>espera</small></div></div>
+  <small id="gps"></small>
+ </div>
+ <div id="idle">
+  <label>Origen (opcional)<input id="origen" placeholder="Ej.: Terminal"></label>
+  <label class="check"><input type="checkbox" id="especial"> Día especial (feriado)</label>
+  <button class="big primary" id="iniciar">Iniciar viaje</button>
+  <button class="big" id="manual">Cargar viaje manual</button>
+ </div>
+ <div id="running" hidden>
+  <button class="big" id="esperar">Iniciar espera</button>
+  <button class="big primary" id="finalizar">Finalizar viaje</button>
+  <button class="link" id="cancelar">Cancelar viaje</button>
+  <p class="note">Dejá esta pantalla abierta y encendida durante el viaje. Con la app minimizada o la pantalla apagada el GPS se puede cortar.</p>
+ </div>
+</section>
+<section id="historial" hidden>
+ <div class="row"><label>Desde<input type="date" id="hDesde"></label><label>Hasta<input type="date" id="hHasta"></label></div>
+ <div id="lista"></div>
+</section>
+<section id="caja" hidden>
+ <form id="fMov" class="card">
+  <div class="row"><label>Tipo<select id="cTipo"><option value="gasto">Gasto</option><option value="ingreso">Otro ingreso</option></select></label>
+  <label>Categoría<select id="cCat"></select></label></div>
+  <div class="row"><label>Importe $<input type="number" id="cImp" min="1" step="any" required></label><label>Fecha<input type="date" id="cFecha" required></label></div>
+  <label>Detalle<input id="cDet"></label>
+  <button class="big primary">Guardar</button>
+ </form>
+ <div id="movs"></div>
+</section>
+<section id="informes" hidden>
+ <div class="card">
+  <label>Período<select id="per"><option value="dia">Diario</option><option value="mes">Mensual</option><option value="anio">Anual</option><option value="otro">Personalizado</option></select></label>
+  <div class="row"><label>Desde<input type="date" id="rDesde"></label><label>Hasta<input type="date" id="rHasta"></label></div>
+ </div>
+ <div class="card" id="resumen"></div>
+ <button class="big primary" id="pdf">Descargar PDF</button>
+ <button class="big" id="compartir">Compartir (WhatsApp y otros)</button>
+</section>
+<section id="ajustes" hidden>
+ <form id="fTar" class="card">
+  <h3>Tarifas</h3>
+  <label>Cobrar por<select name="mode"><option value="km">Kilómetro</option><option value="cuadra">Cuadra</option></select></label>
+  <div class="row"><label>Bajada de bandera $<input type="number" step="any" min="0" name="base"></label><label>Espera por minuto $<input type="number" step="any" min="0" name="perWait"></label></div>
+  <div class="row"><label>Precio por km $<input type="number" step="any" min="0" name="perKm"></label><label>Precio por cuadra $<input type="number" step="any" min="0" name="perBlock"></label></div>
+  <div class="row"><label>Metros por cuadra<input type="number" min="1" name="blockMeters"></label><label>Redondear a $<input type="number" min="0" name="round"></label></div>
+  <div class="row"><label>Nocturno desde<input type="time" name="nightFrom"></label><label>hasta<input type="time" name="nightTo"></label></div>
+  <div class="row"><label>Recargo nocturno %<input type="number" min="0" name="nightPct"></label><label>Recargo día especial %<input type="number" min="0" name="specialPct"></label></div>
+  <label>Conductor / agencia (sale en el PDF)<input name="driver"></label>
+  <button class="big primary">Guardar tarifas</button>
+ </form>
+ <div class="card">
+  <h3>Instalar en este equipo</h3>
+  <button class="big primary" id="instalar" hidden>Instalar app</button>
+  <p class="note"><b>Android:</b> abrí la app en Chrome, menú ⋮, "Instalar app" o "Agregar a pantalla principal".<br>
+  <b>iPhone / iPad:</b> abrila en Safari, botón Compartir, "Agregar a inicio".<br>
+  <b>PC:</b> en Chrome o Edge, ícono de instalar en la barra de direcciones. En otros navegadores, guardala en favoritos.</p>
+ </div>
+ <div class="card">
+  <h3>Respaldo y paso de datos entre PC y celular</h3>
+  <p class="note">Los datos quedan guardados en cada equipo. Exportá en uno e importá en el otro; se suman sin duplicar. Las tarifas se reemplazan por las del archivo.</p>
+  <button class="big" id="exportar">Exportar respaldo</button>
+  <label>Importar respaldo<input type="file" id="importar" accept=".json,application/json"></label>
+ </div>
+</section>
+</main>
+<dialog id="dlg"><form method="dialog" id="fViaje">
+ <h3 id="dTit">Viaje</h3>
+ <div class="row"><label>Fecha y hora<input type="datetime-local" name="date" required></label><label>Kilómetros<input type="number" step="any" min="0" name="km" required></label></div>
+ <div class="row"><label>Origen<input name="origin"></label><label>Destino<input name="dest"></label></div>
+ <div class="row"><label>Duración (min)<input type="number" min="0" name="durMin"></label><label>Espera (min)<input type="number" min="0" name="waitMin"></label></div>
+ <div class="row"><label>Peajes $<input type="number" min="0" step="any" name="tolls"></label><label>Importe final $<input type="number" min="0" step="any" name="amount" required></label></div>
+ <label class="check"><input type="checkbox" name="special"> Día especial</label>
+ <p class="note" id="detalle"></p>
+ <div class="row"><label>Forma de cobro<select name="method"><option>Efectivo</option><option>Transferencia</option><option>Otro</option></select></label>
+ <label>Estado<select name="paid"><option value="1">Cobrado</option><option value="0">Pendiente</option></select></label></div>
+ <button class="big primary" value="ok">Guardar viaje</button>
+ <button class="link" type="button" id="cerrar">Cerrar</button>
+</form></dialog>
+<script src="jspdf.js"></script><script src="core.js"></script><script src="app.js"></script><script src="clave-publica.js"></script><script src="license.js"></script></body></html>
