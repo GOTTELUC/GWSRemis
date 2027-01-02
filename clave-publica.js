@@ -1,1 +1,1 @@
-window.GWS_PUBLIC_KEY = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"vJjk5KEMTsn3bThMn9ED-uSr0wruWE34MwUxazvTAp8","y":"e0oa3zSIO7WiJCvmHtpqVY2DpCCT4ug-6picRM5W89E"};
+window.GWS_PUBLIC_KEY = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"uXWOyQYozBpKfFSX_Iioaj8mj9bt7KdSL-tkKtVmle8","y":"Dhy4VhNxEql9isSgwelZu0yt2-TRNnXJ6sdCaTrL6Lk"};
